@@ -201,20 +201,7 @@
       el.setAttribute("placeholder", value);
     }
   });
-}
-    const select=document.getElementById("languageSelect");
-    const lang=(select && select.value) || localStorage.getItem("tl_lang") || "ru";
-    const dict=STATIC_I18N[lang] || STATIC_I18N.ru;
-    document.querySelectorAll("[data-i18n-static]").forEach(el=>{
-      const value=dict[el.dataset.i18nStatic];
-      if(value!==undefined) el.textContent=value;
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-      const value=dict[el.dataset.i18nPlaceholder];
-      if(value!==undefined) el.setAttribute("placeholder",value);
-    });
-  }
-  const select = document.getElementById("languageSelect");
+const select = document.getElementById("languageSelect");
 
 if (select) {
   const savedLang = localStorage.getItem("tl_lang");
