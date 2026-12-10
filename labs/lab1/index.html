@@ -259,7 +259,7 @@
     if(sel){
       const shared=localStorage.getItem("tl_lang");
       if(shared && [...sel.options].some(o=>o.value===shared)) sel.value=shared;
-      sel.addEventListener("change",()=>{localStorage.setItem("tl_lang",sel.value);paint()});
+      sel.addEventListener("change",paint);
     }
     paint();
   });
