@@ -189,9 +189,19 @@
       if(value!==undefined) el.setAttribute("placeholder",value);
     });
   }
-  const select=document.getElementById("languageSelect");
-  if(select) select.addEventListener("change",applyStaticTranslations);
-  applyStaticTranslations();
+  const select = document.getElementById("languageSelect");
+
+if (select) {
+  const savedLang = localStorage.getItem("tl_lang");
+
+  if (savedLang && [...select.options].some(option => option.value === savedLang)) {
+    select.value = savedLang;
+  }
+
+  select.addEventListener("change", applyStaticTranslations);
+}
+
+applyStaticTranslations();
 })();
 </script>
 
