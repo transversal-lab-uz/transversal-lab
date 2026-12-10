@@ -426,3 +426,51 @@ h1 em,h2 em{color:#4d9273}
 /* v5 repair: reduce oversized vertical gaps between the methodology and competency sections */
 .case-section,.method-section,.competency-section,.about-section,.result-section{scroll-margin-top:90px;}
 .method-section,.competency-section{padding-top:42px!important;padding-bottom:42px!important;}
+/* Stable header layout for all interface languages */
+@media (min-width: 1061px) {
+  .topbar {
+    display: grid !important;
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-areas:
+      "brand nav"
+      "actions actions";
+    align-items: center !important;
+    justify-content: initial !important;
+    column-gap: 24px !important;
+    row-gap: 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .topbar > .brand {
+    grid-area: brand;
+  }
+
+  .topbar > .nav {
+    grid-area: nav;
+    display: flex !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: clamp(10px, 1.2vw, 20px) !important;
+  }
+
+  .topbar > .top-actions {
+    grid-area: actions;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar .tl-role-nav,
+  .topbar .tl-role-label,
+  .topbar .tl-nav-link {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+}
